@@ -1,0 +1,41 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: #1a1a2e;
+}
+
+.nav a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: #4fc3f7;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.page {
+  max-width: 40rem;
+}
+
+.page h1 {
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+
+.page p {
+  line-height: 1.6;
+  color: #b0b0b0;
+}
