@@ -22,14 +22,15 @@ const sendAutoHealError = (stackTrace) => {
       },
     }),
     keepalive: true,
-  }).catch(() => {
-    // Prevent reporting failures from affecting the app.
-  })
-}
+// Intentionally throwing error for auto-heal test disabled in production
+// const shouldTriggerAutoHealTestError =
+//   new URLSearchParams(window.location.search).get('autoHealTestError') === '1'
 
-window.addEventListener('error', (event) => {
-  const stackTrace =
-    event.error?.stack || event.error?.message || event.message || 'Unknown window error'
+// if (shouldTriggerAutoHealTestError) {
+//   setTimeout(() => {
+//     throw new Error('Auto-heal test runtime error')
+//   }, 0)
+// }
   sendAutoHealError(stackTrace)
 })
 
